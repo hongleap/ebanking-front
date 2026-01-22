@@ -142,8 +142,8 @@ export const Navbar = ({
   }, []);
 
   return (
-    <section className="p-4  top-0 z-50 bg-white shadow-sm">
-      <div className="container mx-auto">
+    <section className="py-4">
+      <div className="container m-auto">
         {/* Desktop Menu */}
         <nav className="hidden justify-between lg:flex">
           <div className="flex items-center gap-6">
