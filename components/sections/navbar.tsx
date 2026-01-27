@@ -51,10 +51,10 @@ interface Navbar1Props {
       url: string;
     };
   };
-  dashboard?: {
-    title: string;
-    url: string;
-  };
+  // dashboard?: {
+  //   title: string;
+  //   url: string;
+  // };
 }
 
 type IsAuthType = {
@@ -120,25 +120,32 @@ export const Navbar = ({
   auth = {
     login: { title: "Login", url: "/oauth2/authorization/nextjs" },
   },
-  dashboard = {
-    title: "Dashboard",
-    url: "/dashboard",
-  },
+  // login = {
+  //   title: "Login",
+  //   url: "/login",
+  // },
 }: Navbar1Props) => {
-  const [authType, setAuthType] = useState<IsAuthType>();
-
-  // Get count value from store
-  // const count = useAppSelector((state) => state.counter.value);
-  // const dispatch = useAppDispatch();
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
 
   useEffect(() => {
-    fetch("/api/v1/auth/is-authenticated")
-      .then((res) => res.json())
-      .then((json) => {
-        console.log("Json:", json);
-        setAuthType(json);
-      })
-      .catch((error) => console.log("Error:", error));
+    function getMe() {
+      fetch("/auth/me")
+        .then((res) => res.json())
+        .then((json) => {
+          console.log(json);
+        });
+    }
+
+    function checkAuth() {
+      fetch("/auth/is-authenticated")
+        .then((res) => res.json())
+        .then((json) => {
+          console.log(json);
+          setIsAuthenticated(json.isAuthenticated);
+        });
+    }
+    checkAuth();
+    getMe();
   }, []);
 
   return (
@@ -175,13 +182,18 @@ export const Navbar = ({
             </Button> */}
           </div>
           <div className="flex gap-2">
-            {authType && !authType.isAuthenticated ? (
+            {!isAuthenticated ? (
               <Button asChild variant="outline" size="sm">
-                <Link href={auth.login.url}>{auth.login.title}</Link>
+                <Link href="/oauth2/authorization/itp-frontbff">Log in</Link>
               </Button>
             ) : (
               <Button asChild variant="outline" size="sm">
-                <Link href={dashboard.url}>{dashboard.title}</Link>
+                <Link
+                  className="text-red-700 hover:text-red-700"
+                  href="/logout"
+                >
+                  Log out
+                </Link>
               </Button>
             )}
           </div>
